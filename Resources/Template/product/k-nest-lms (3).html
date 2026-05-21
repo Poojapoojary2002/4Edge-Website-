@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>K-Nest LMS | AI-Powered Enterprise Learning Management System | 4Edge</title>
+    <meta
+      name="description"
+      content="Enterprise-grade LMS with AI assessment, gamification and multi-tenant architecture. Deploy in 48 hours. Trusted by 70+ companies. ISO 27001 certified. Request demo."
+    />
+    <style>
+      :root {
+        --bg: #eef6ff;
+        --surface: #ffffff;
+        --surface-soft: #e7f4ff;
+        --surface-dark: #0f1c2d;
+        --text: #122235;
+        --muted: #5f7188;
+        --line: rgba(18, 34, 53, 0.08);
+        --primary: #1d9be8;
+        --primary-dark: #0d72c5;
+        --accent: #3bb54a;
+        --purple: #8b5cf6;
+        --purple-soft: rgba(139, 92, 246, 0.14);
+        --teal-soft: rgba(29, 155, 232, 0.14);
+        --green-soft: rgba(59, 181, 74, 0.14);
+        --amber-soft: rgba(245, 158, 11, 0.16);
+        --peach-soft: rgba(255, 159, 67, 0.16);
+        --shadow-lg: 0 28px 70px rgba(13, 28, 48, 0.12);
+        --shadow-md: 0 16px 36px rgba(13, 28, 48, 0.08);
+        --radius-xl: 32px;
+        --radius-lg: 24px;
+        --radius-md: 16px;
+        --container: 1180px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Manrope", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(29, 155, 232, 0.15), transparent 24%),
+          radial-gradient(circle at top right, rgba(59, 181, 74, 0.1), transparent 18%),
+          linear-gradient(180deg, #fbfdff 0%, var(--bg) 100%);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .container {
+        width: min(var(--container), calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, rgba(29, 155, 232, 0.1), rgba(139, 92, 246, 0.08));
+        color: var(--primary);
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--purple));
+      }
+
+      .section-head {
+        max-width: 760px;
+        margin-bottom: 36px;
+      }
+
+      .section-head h2 {
+        margin: 16px 0 12px;
+        font-size: clamp(2rem, 3.8vw, 3.2rem);
+        line-height: 1.08;
+        letter-spacing: -0.05em;
+      }
+
+      .section-head p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.78;
+        font-size: 1rem;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        backdrop-filter: blur(14px);
+        background: rgba(249, 252, 255, 0.85);
+        border-bottom: 1px solid rgba(18, 34, 53, 0.05);
+      }
+
+      .nav-shell {
+        min-height: 82px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        font-size: 1.08rem;
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+        box-shadow: 0 14px 30px rgba(29, 155, 232, 0.22);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .nav a {
+        padding: 10px 12px;
+        border-radius: 12px;
+        color: var(--muted);
+        font-size: 0.93rem;
+        font-weight: 700;
+      }
+
+      .nav a:hover,
+      .nav a.active {
+        color: var(--text);
+        background: rgba(29, 155, 232, 0.08);
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 0 20px;
+        border-radius: 14px;
+        border: 1px solid transparent;
+        font-size: 0.93rem;
+        font-weight: 800;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button-primary {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+        color: #fff;
+        box-shadow: 0 16px 30px rgba(29, 155, 232, 0.22);
+      }
+
+      .button-secondary {
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--text);
+        border-color: var(--line);
+      }
+
+      .hero {
+        padding: 34px 0 58px;
+      }
+
+      .hero-shell {
+        padding: 34px;
+        border-radius: var(--radius-xl);
+        background:
+          radial-gradient(circle at top right, rgba(59, 181, 74, 0.1), transparent 22%),
+          radial-gradient(circle at bottom left, rgba(139, 92, 246, 0.08), transparent 20%),
+          linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(231, 244, 255, 0.96) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
+        gap: 28px;
+        align-items: center;
+      }
+
+      .hero-copy h1 {
+        margin: 18px 0 14px;
+        font-size: clamp(2.6rem, 5vw, 4.5rem);
+        line-height: 0.98;
+        letter-spacing: -0.06em;
+        max-width: 760px;
+      }
+
+      .hero-copy .lead {
+        margin: 0;
+        max-width: 690px;
+        color: var(--muted);
+        line-height: 1.84;
+        font-size: 1rem;
+      }
+
+      .hero-copy .support {
+        margin-top: 14px;
+        color: #26415e;
+        font-size: 0.95rem;
+        font-weight: 700;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin: 26px 0 22px;
+      }
+
+      .hero-benefits {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 26px;
+      }
+
+      .hero-benefit {
+        padding: 16px 18px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.74);
+        border: 1px solid rgba(29, 155, 232, 0.08);
+      }
+
+      .hero-benefit strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 1rem;
+      }
+
+      .hero-benefit span {
+        color: var(--muted);
+        font-size: 0.92rem;
+        line-height: 1.65;
+      }
+
+      .hero-visual {
+        display: grid;
+        gap: 16px;
+      }
+
+      .dashboard-card,
+      .mini-stat {
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+      }
+
+      .dashboard-card {
+        min-height: 360px;
+        padding: 24px;
+        background: linear-gradient(180deg, #1699e0 0%, #8b5cf6 45%, #123654 100%);
+        color: #fff;
+      }
+
+      .dashboard-card h3 {
+        margin: 0 0 10px;
+        font-size: 1.24rem;
+      }
+
+      .dashboard-card p {
+        margin: 0 0 18px;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.68;
+      }
+
+      .dashboard-shell {
+        min-height: 220px;
+        padding: 18px;
+        border-radius: 18px;
+        background: rgba(8, 16, 28, 0.24);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .dashboard-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .dashboard-bars {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        align-items: end;
+        gap: 10px;
+        min-height: 120px;
+      }
+
+      .dashboard-bars span {
+        border-radius: 999px 999px 18px 18px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(59, 181, 74, 0.82));
+      }
+
+      .dashboard-meta {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .dashboard-metric {
+        padding: 14px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .dashboard-metric strong {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 1.2rem;
+      }
+
+      .dashboard-metric span {
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .mini-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .mini-stat {
+        min-height: 128px;
+        padding: 18px;
+        background: linear-gradient(135deg, rgba(29, 155, 232, 0.12), rgba(255, 255, 255, 0.94));
+        border: 1px solid var(--line);
+      }
+
+      .mini-stat:nth-child(2) {
+        background: linear-gradient(135deg, rgba(59, 181, 74, 0.14), rgba(255, 255, 255, 0.94));
+      }
+
+      .mini-stat strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 1.05rem;
+      }
+
+      .mini-stat p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.65;
+        font-size: 0.92rem;
+      }
+
+      .visual-image-card,
+      .image-card {
+        min-height: 128px;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        position: relative;
+        isolation: isolate;
+      }
+
+      .visual-image-card::before,
+      .image-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(12, 23, 37, 0.08), rgba(12, 23, 37, 0.52));
+        z-index: 0;
+      }
+
+      .visual-image-card {
+        min-height: 128px;
+        padding: 18px;
+        display: flex;
+        align-items: end;
+        background:
+          linear-gradient(135deg, rgba(12, 23, 37, 0.18), rgba(12, 23, 37, 0.08)),
+          url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80")
+            center/cover;
+      }
+
+      .visual-image-card strong,
+      .image-copy strong,
+      .image-copy span {
+        position: relative;
+        z-index: 1;
+      }
+
+      .visual-image-card strong {
+        color: #fff;
+        font-size: 1rem;
+      }
+
+      .usecase-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+      }
+
+      .usecase-card {
+        overflow: hidden;
+        padding: 0;
+      }
+
+      .image-card {
+        min-height: 220px;
+        display: flex;
+        align-items: end;
+        padding: 22px;
+      }
+
+      .usecase-card:nth-child(1) .image-card {
+        background:
+          linear-gradient(135deg, rgba(12, 23, 37, 0.14), rgba(12, 23, 37, 0.08)),
+          url("https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80")
+            center/cover;
+      }
+
+      .usecase-card:nth-child(2) .image-card {
+        background:
+          linear-gradient(135deg, rgba(12, 23, 37, 0.14), rgba(12, 23, 37, 0.08)),
+          url("https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80")
+            center/cover;
+      }
+
+      .usecase-card:nth-child(3) .image-card {
+        background:
+          linear-gradient(135deg, rgba(12, 23, 37, 0.14), rgba(12, 23, 37, 0.08)),
+          url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80")
+            center/cover;
+      }
+
+      .usecase-card:nth-child(4) .image-card {
+        background:
+          linear-gradient(135deg, rgba(12, 23, 37, 0.14), rgba(12, 23, 37, 0.08)),
+          url("https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=1200&q=80")
+            center/cover;
+      }
+
+      .image-copy {
+        display: grid;
+        gap: 6px;
+        color: #fff;
+      }
+
+      .image-copy span {
+        color: rgba(255, 255, 255, 0.86);
+        font-size: 0.92rem;
+        line-height: 1.6;
+      }
+
+      .card-body {
+        padding: 22px 24px 24px;
+      }
+
+      .brand-marquee {
+        overflow: hidden;
+        padding: 16px 0;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(18, 34, 53, 0.06);
+        box-shadow: var(--shadow-md);
+      }
+
+      .brand-track {
+        display: flex;
+        width: max-content;
+        gap: 12px;
+        animation: brand-slide 40s linear infinite;
+      }
+
+      .brand-chip {
+        flex: 0 0 auto;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, rgba(249, 252, 255, 0.98) 0%, rgba(231, 244, 255, 0.9) 100%);
+        border: 1px solid rgba(29, 155, 232, 0.09);
+        color: #2a4361;
+        font-size: 0.88rem;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      @keyframes brand-slide {
+        from {
+          transform: translateX(0);
+        }
+
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        display: grid;
+        gap: 22px;
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .card {
+        padding: 26px;
+        border-radius: var(--radius-lg);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(249, 252, 255, 0.94) 100%);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-md);
+      }
+
+      .card h3 {
+        margin: 14px 0 10px;
+        font-size: 1.15rem;
+      }
+
+      .card p,
+      .card li {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.74;
+      }
+
+      .icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        color: var(--primary);
+        background: linear-gradient(135deg, rgba(29, 155, 232, 0.14), rgba(59, 181, 74, 0.14));
+        font-weight: 800;
+      }
+
+      .grid-4 > .card:nth-child(1) .icon,
+      .grid-2 > .card:nth-child(1) .icon {
+        color: var(--primary-dark);
+        background: linear-gradient(135deg, var(--teal-soft), rgba(255, 255, 255, 0.9));
+      }
+
+      .grid-4 > .card:nth-child(2) .icon,
+      .grid-2 > .card:nth-child(2) .icon {
+        color: #23803d;
+        background: linear-gradient(135deg, var(--green-soft), rgba(255, 255, 255, 0.9));
+      }
+
+      .grid-4 > .card:nth-child(3) .icon,
+      .grid-2 > .card:nth-child(3) .icon {
+        color: #7a4de8;
+        background: linear-gradient(135deg, var(--purple-soft), rgba(255, 255, 255, 0.9));
+      }
+
+      .grid-4 > .card:nth-child(4) .icon,
+      .grid-2 > .card:nth-child(4) .icon {
+        color: #d97706;
+        background: linear-gradient(135deg, var(--peach-soft), rgba(255, 255, 255, 0.9));
+      }
+
+      .card-blue {
+        background: linear-gradient(180deg, rgba(223, 241, 255, 0.88) 0%, rgba(255, 255, 255, 0.96) 100%);
+      }
+
+      .card-green {
+        background: linear-gradient(180deg, rgba(227, 247, 229, 0.84) 0%, rgba(255, 255, 255, 0.96) 100%);
+      }
+
+      .card-purple {
+        background: linear-gradient(180deg, rgba(239, 233, 255, 0.9) 0%, rgba(255, 255, 255, 0.96) 100%);
+      }
+
+      .card-amber {
+        background: linear-gradient(180deg, rgba(255, 244, 214, 0.88) 0%, rgba(255, 255, 255, 0.96) 100%);
+      }
+
+      .list,
+      .problem-list,
+      .pillar-list,
+      .footer-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .list li,
+      .problem-list li,
+      .pillar-list li {
+        position: relative;
+        padding-left: 18px;
+      }
+
+      .list li + li,
+      .problem-list li + li,
+      .pillar-list li + li {
+        margin-top: 10px;
+      }
+
+      .list li::before,
+      .problem-list li::before,
+      .pillar-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 10px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      .problem-band {
+        display: grid;
+        grid-template-columns: minmax(0, 0.88fr) minmax(320px, 1.12fr);
+        gap: 24px;
+        align-items: start;
+      }
+
+      .problem-panel {
+        padding: 30px;
+        border-radius: var(--radius-xl);
+        background: linear-gradient(180deg, #0f1a2a 0%, #25325d 52%, #15253c 100%);
+        color: #fff;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .problem-panel h2 {
+        margin: 0 0 14px;
+        font-size: clamp(1.85rem, 3vw, 2.6rem);
+        line-height: 1.12;
+        letter-spacing: -0.04em;
+      }
+
+      .problem-panel p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.78;
+      }
+
+      .problem-note {
+        margin-top: 18px;
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.84);
+      }
+
+      .story-band {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 0.8fr);
+        gap: 26px;
+        align-items: start;
+        padding: 32px;
+        border-radius: var(--radius-xl);
+        background: linear-gradient(180deg, #0f1a2a 0%, #25325d 52%, #15253c 100%);
+        color: #fff;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .story-band h2 {
+        margin: 0 0 12px;
+        font-size: clamp(1.8rem, 3vw, 2.6rem);
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+      }
+
+      .story-band p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.8;
+      }
+
+      .story-cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .story-card {
+        padding: 18px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.86);
+      }
+
+      .story-card strong {
+        display: block;
+        margin-bottom: 8px;
+        color: #fff;
+      }
+
+      .split-band {
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.98fr);
+        gap: 26px;
+        align-items: center;
+      }
+
+      .panel {
+        padding: 28px;
+        border-radius: 28px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(249, 252, 255, 0.94) 100%);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-md);
+      }
+
+      .panel h3 {
+        margin: 0 0 12px;
+        font-size: 1.2rem;
+      }
+
+      .panel p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.76;
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+      }
+
+      .pill {
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(29, 155, 232, 0.12);
+        color: #27425f;
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      .faq-grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .faq-item {
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-md);
+      }
+
+      .faq-item summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 24px 26px;
+        font-size: 1.05rem;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-item summary::after {
+        content: "+";
+        flex: 0 0 auto;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: rgba(29, 155, 232, 0.1);
+        color: var(--primary-dark);
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+
+      .faq-item[open] summary::after {
+        content: "-";
+      }
+
+      .faq-answer {
+        padding: 0 26px 24px;
+      }
+
+      .faq-answer p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.76;
+      }
+
+      .cta-band {
+        padding: 34px;
+        border-radius: var(--radius-xl);
+        background:
+          radial-gradient(circle at top right, rgba(59, 181, 74, 0.14), transparent 24%),
+          linear-gradient(135deg, rgba(13, 114, 197, 0.96) 0%, rgba(29, 155, 232, 0.94) 42%, rgba(59, 181, 74, 0.9) 100%);
+        color: #fff;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .cta-band h2 {
+        margin: 14px 0 12px;
+        font-size: clamp(2rem, 3vw, 3rem);
+        line-height: 1.06;
+        letter-spacing: -0.05em;
+      }
+
+      .cta-band p {
+        margin: 0;
+        max-width: 700px;
+        color: rgba(255, 255, 255, 0.9);
+        line-height: 1.8;
+      }
+
+      .cta-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 24px;
+      }
+
+      .cta-actions .button-secondary {
+        background: rgba(255, 255, 255, 0.16);
+        border-color: rgba(255, 255, 255, 0.2);
+        color: #fff;
+      }
+
+      .footer {
+        padding: 24px 0 42px;
+      }
+
+      .footer-shell {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      @media (max-width: 1080px) {
+        .hero-grid,
+        .problem-band,
+        .story-band,
+        .split-band,
+        .grid-4,
+        .usecase-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .grid-3 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 860px) {
+        .nav-shell,
+        .footer-shell {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .nav {
+          flex-wrap: wrap;
+        }
+
+        .hero-grid,
+        .problem-band,
+        .story-band,
+        .split-band,
+        .grid-2,
+        .grid-3,
+        .grid-4,
+        .hero-benefits,
+        .usecase-grid,
+        .dashboard-meta,
+        .mini-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-shell,
+        .cta-band {
+          padding: 24px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .container {
+          width: min(var(--container), calc(100% - 24px));
+        }
+
+        .section {
+          padding: 68px 0;
+        }
+
+        .hero-copy h1 {
+          font-size: clamp(2.15rem, 10vw, 3.2rem);
+        }
+
+        .button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav-shell">
+        <a class="brand" href="index.html" aria-label="4Edge home">
+          <span class="brand-mark">4E</span>
+          <span>4Edge</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a class="active" href="k-nest-lms.html">K-Nest LMS</a>
+          <a href="#features">Features</a>
+          <a href="#use-cases">Use Cases</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="button button-primary" href="#cta">Request Demo</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-shell">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <span class="eyebrow">Enterprise LMS Platform</span>
+              <h1>K-Nest LMS - Scalable Enterprise Learning Management System for Workforce Training</h1>
+              <p class="lead">
+                K-Nest LMS is a customizable, multi-tenant Learning Management System designed for enterprise workforce
+                training, corporate learning programs, and compliance training platforms.
+              </p>
+              <p class="support">
+                Built to support organizations of all sizes, from growing teams to enterprises with thousands of learners,
+                K-Nest enables structured, scalable, and high-impact digital learning across distributed teams, locations,
+                and partner networks with 400+ ready-to-deploy microlearning modules.
+              </p>
+              <div class="hero-actions">
+                <a class="button button-primary" href="#cta">Request a Demo</a>
+                <a class="button button-secondary" href="#features">Explore Platform Features</a>
+              </div>
+              <div class="hero-benefits">
+                <div class="hero-benefit">
+                  <strong>Train across the enterprise</strong>
+                  <span>Deliver training across teams, departments, locations, and external partner ecosystems.</span>
+                </div>
+                <div class="hero-benefit">
+                  <strong>Track performance in real time</strong>
+                  <span>Track learning performance with real-time reporting dashboards and analytics.</span>
+                </div>
+                <div class="hero-benefit">
+                  <strong>Scale without rebuilding</strong>
+                  <span>Scale your learning platform without rebuilding systems for every new business need.</span>
+                </div>
+                <div class="hero-benefit">
+                  <strong>Support continuous learning</strong>
+                  <span>Enable mobile, self-paced, and continuous learning for modern distributed workforces.</span>
+                </div>
+              </div>
+            </div>
+
+            <aside class="hero-visual">
+              <div class="dashboard-card">
+                <h3>Enterprise learning dashboard</h3>
+                <p>Built for organizations that need one platform for onboarding, compliance, role-based learning, and partner training.</p>
+                <div class="dashboard-shell">
+                  <div class="dashboard-top">
+                    <span>Learning adoption</span>
+                    <span>Live analytics</span>
+                  </div>
+                  <div class="dashboard-bars" aria-hidden="true">
+                    <span style="height: 42%"></span>
+                    <span style="height: 58%"></span>
+                    <span style="height: 72%"></span>
+                    <span style="height: 86%"></span>
+                    <span style="height: 96%"></span>
+                  </div>
+                  <div class="dashboard-meta">
+                    <div class="dashboard-metric">
+                      <strong>48 hrs</strong>
+                      <span>deployment readiness</span>
+                    </div>
+                    <div class="dashboard-metric">
+                      <strong>400+</strong>
+                      <span>microlearning modules</span>
+                    </div>
+                    <div class="dashboard-metric">
+                      <strong>ISO</strong>
+                      <span>27001 certified platform signal</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mini-grid">
+                <div class="mini-stat">
+                  <strong>Custom learning journeys</strong>
+                  <p>Map role-based training paths for new hires, managers, field teams, and certified workforces.</p>
+                </div>
+                <div class="visual-image-card">
+                  <strong>Integration ready with enterprise workflows</strong>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container problem-band">
+          <div class="problem-panel">
+            <span class="eyebrow">The Challenge</span>
+            <h2>The problem with traditional LMS platforms.</h2>
+            <p>
+              Modern organizations face disconnected training systems across departments, LMS platforms that are difficult
+              to customize, high scaling costs, and limited integration with enterprise systems.
+            </p>
+            <div class="problem-note">
+              Most traditional LMS platforms are not designed for enterprise-scale learning, flexibility, or long-term adaptability.
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="card card-blue">
+              <div class="icon">01</div>
+              <h3>Disconnected systems</h3>
+              <p>Training often gets split across departments, geographies, and tools, creating inconsistent learner experiences and reporting gaps.</p>
+            </article>
+            <article class="card card-green">
+              <div class="icon">02</div>
+              <h3>Low flexibility</h3>
+              <p>Rigid LMS platforms make it hard to tailor workflows, learning paths, permissions, and experiences to business needs.</p>
+            </article>
+            <article class="card card-purple">
+              <div class="icon">03</div>
+              <h3>Scaling costs rise fast</h3>
+              <p>As programs expand, many platforms require rebuilding processes, duplicating systems, or paying for workarounds.</p>
+            </article>
+            <article class="card card-amber">
+              <div class="icon">04</div>
+              <h3>Weak enterprise fit</h3>
+              <p>Limited integrations with HRMS, ERP, and business systems prevent learning from becoming part of everyday operations.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="story-band">
+            <div>
+              <span class="eyebrow">Platform-Driven Approach</span>
+              <h2>A scalable learning platform instead of another isolated LMS tool.</h2>
+              <p>
+                K-Nest LMS is built using a platform engineering approach, helping enterprises move beyond one-size-fits-all
+                systems. It supports multiple learning use cases while preserving consistency, security, and control across
+                teams, departments, regions, and partner networks.
+              </p>
+            </div>
+            <div class="story-cards">
+              <div class="story-card">Scale learning programs without rebuilding systems.</div>
+              <div class="story-card">Maintain consistency across teams, departments, and locations.</div>
+              <div class="story-card">Adapt quickly to evolving training, compliance, and workforce needs.</div>
+              <div class="story-card">Support multiple enterprise use cases on one reusable platform foundation.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Key Features</span>
+            <h2>Everything needed to run enterprise learning at scale.</h2>
+            <p>
+              K-Nest brings together platform flexibility, learner engagement, and operational visibility so enterprise
+              teams can manage structured learning from rollout to measurement.
+            </p>
+          </div>
+          <div class="grid-3">
+            <article class="card">
+              <div class="icon">MT</div>
+              <h3>Multi-tenant architecture</h3>
+              <p>Manage multiple organizations, departments, franchises, or partner networks from one platform with secure data segregation.</p>
+            </article>
+            <article class="card">
+              <div class="icon">LP</div>
+              <h3>Custom learning paths</h3>
+              <p>Build structured learning journeys tailored to roles, functions, departments, business workflows, and certification needs.</p>
+            </article>
+            <article class="card">
+              <div class="icon">ML</div>
+              <h3>Mobile learning</h3>
+              <p>Give learners anytime, anywhere access across web and mobile for continuous learning in distributed environments.</p>
+            </article>
+            <article class="card">
+              <div class="icon">GM</div>
+              <h3>Gamification and engagement</h3>
+              <p>Drive adoption with badges, points, certifications, and leaderboards that make training participation more consistent.</p>
+            </article>
+            <article class="card">
+              <div class="icon">RA</div>
+              <h3>Reporting and analytics</h3>
+              <p>Track learner progress, training completion, participation trends, and program effectiveness with real-time dashboards.</p>
+            </article>
+            <article class="card">
+              <div class="icon">IN</div>
+              <h3>Enterprise integrations</h3>
+              <p>Connect K-Nest LMS with HRMS, ERP, CRM, Odoo, and other business systems to align learning with operations.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="use-cases">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Enterprise Use Cases</span>
+            <h2>Flexible enough for multiple training models.</h2>
+            <p>
+              K-Nest LMS supports workforce training, compliance, partner enablement, and knowledge-led learning with
+              deployment options that fit different business models: deploy as a ready-to-use enterprise LMS or build
+              custom learning platforms on top of K-Nest.
+            </p>
+          </div>
+          <div class="usecase-grid">
+            <article class="card usecase-card">
+              <div class="image-card">
+                <div class="image-copy">
+                  <strong>Workforce onboarding</strong>
+                  <span>Standardize induction, role readiness, and team-wide training across locations.</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <p>Launch employee onboarding, manager enablement, and role-based development with structured learning paths.</p>
+              </div>
+            </article>
+            <article class="card usecase-card">
+              <div class="image-card">
+                <div class="image-copy">
+                  <strong>Compliance readiness</strong>
+                  <span>Build audit-ready learning workflows with assessments and progress tracking.</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <p>Deliver certification programs and mandatory training with measurable completion and centralized reporting.</p>
+              </div>
+            </article>
+            <article class="card usecase-card">
+              <div class="image-card">
+                <div class="image-copy">
+                  <strong>Partner enablement</strong>
+                  <span>Support distributors, franchise teams, and channel partners with one shared platform.</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <p>Keep external ecosystems aligned with product, process, and compliance training through secure tenant separation.</p>
+              </div>
+            </article>
+            <article class="card usecase-card">
+              <div class="image-card">
+                <div class="image-copy">
+                  <strong>Knowledge systems</strong>
+                  <span>Turn business know-how into structured digital learning journeys.</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <p>Combine custom learning programs with ready-to-use modules to create a scalable enterprise knowledge hub.</p>
+              </div>
+            </article>
+          </div>
+          <div class="pill-row">
+            <span class="pill">Ready-to-use enterprise LMS</span>
+            <span class="pill">Custom learning platforms on K-Nest</span>
+            <span class="pill">Workforce training and onboarding</span>
+            <span class="pill">Compliance and certification programs</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Content Advantage</span>
+            <h2>Launch learning faster with 400+ ready-to-deploy microlearning modules.</h2>
+            <p>
+              K-Nest LMS includes access to a broad content library so organizations can roll out training programs quickly,
+              standardize foundational learning, and combine ready-made modules with custom learning journeys.
+            </p>
+          </div>
+          <div class="grid-2">
+            <article class="card card-blue">
+              <div class="icon">CL</div>
+              <h3>Available learning categories</h3>
+              <ul class="list">
+                <li>AI and digital skills</li>
+                <li>Leadership and managerial development</li>
+                <li>Behavioral and soft skills</li>
+                <li>Sales and customer engagement</li>
+                <li>Workplace productivity and everyday skills</li>
+              </ul>
+            </article>
+            <article class="card card-green">
+              <div class="icon">KB</div>
+              <h3>Business benefits</h3>
+              <ul class="list">
+                <li>Reduce time to launch training programs</li>
+                <li>Enable continuous learning across teams</li>
+                <li>Deliver standardized content organization-wide</li>
+                <li>Combine ready-made content with custom journeys</li>
+              </ul>
+            </article>
+          </div>
+          <div class="pill-row">
+            <span class="pill">Use modules as-is</span>
+            <span class="pill">Blend with custom-built courses</span>
+            <span class="pill">Integrate into structured learning journeys</span>
+            <span class="pill">Delivered with trusted learning partners</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container split-band">
+          <div class="panel">
+            <span class="eyebrow">Industries We Serve</span>
+            <h3>Built for diverse enterprise environments.</h3>
+            <p>
+              K-Nest LMS is designed to support industries where training consistency, workforce readiness, and secure
+              learning operations matter at scale.
+            </p>
+            <ul class="list" style="margin-top: 18px">
+              <li>Manufacturing and automotive</li>
+              <li>Oil and gas</li>
+              <li>BFSI</li>
+              <li>Healthcare and clinical organizations</li>
+              <li>Training providers and EdTech companies</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <span class="eyebrow">Technology and Security</span>
+            <h3>Enterprise-grade capability with structured control.</h3>
+            <ul class="pillar-list">
+              <li>Multi-tenant platform architecture</li>
+              <li>Role-based access control</li>
+              <li>Scalable content delivery infrastructure</li>
+              <li>Centralized reporting and analytics</li>
+              <li>AI-powered learning and assessment features</li>
+              <li>Administrative control layers</li>
+              <li>Secure data segregation across tenants</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Real Enterprise Use Cases</span>
+            <h2>Proven in large-scale and compliance-driven environments.</h2>
+            <p>
+              K-Nest LMS is designed to support high-volume rollouts and structured training ecosystems where reporting,
+              adoption, and operational reliability are critical.
+            </p>
+          </div>
+          <div class="grid-2">
+            <article class="card card-blue">
+              <div class="icon">10K</div>
+              <h3>Large-scale workforce training</h3>
+              <p>Delivered training to 10,000+ users across distributor networks of a major oil and gas PSU through a mobile-based learning platform.</p>
+            </article>
+            <article class="card card-green">
+              <div class="icon">TRK</div>
+              <h3>Centralized tracking</h3>
+              <p>Enabled centralized visibility into adoption, completion, and learning performance across distributed training ecosystems.</p>
+            </article>
+            <article class="card card-purple">
+              <div class="icon">CMP</div>
+              <h3>Compliance and audit readiness</h3>
+              <p>Supported structured compliance training for a clinical organization with assessments, workflows, and audit-ready reporting.</p>
+            </article>
+            <article class="card card-amber">
+              <div class="icon">CTL</div>
+              <h3>Measured operational control</h3>
+              <p>Helped enterprise teams manage training governance with secure access, visibility, and measurable completion controls.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Why Choose K-Nest</span>
+            <h2>A customizable platform that grows with your business.</h2>
+            <p>
+              K-Nest LMS combines customizable workflows, engaging learning experiences, and scalable architecture to help
+              organizations deliver measurable training outcomes without losing flexibility.
+            </p>
+          </div>
+          <div class="grid-2">
+            <article class="card">
+              <div class="icon">AD</div>
+              <h3>Built to adapt</h3>
+              <ul class="list">
+                <li>Customizable learning workflows</li>
+                <li>Support for complex organizational structures</li>
+                <li>Tailored learning paths by role and function</li>
+              </ul>
+            </article>
+            <article class="card">
+              <div class="icon">SC</div>
+              <h3>Built to scale</h3>
+              <ul class="list">
+                <li>Scalable architecture for large deployments</li>
+                <li>Advanced reporting and analytics</li>
+                <li>Expand training across teams and geographies</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">FAQs</span>
+            <h2>Common questions from enterprise buyers and training teams.</h2>
+            <p>
+              These answers help decision-makers evaluate whether K-Nest LMS fits their workforce training, compliance,
+              and enterprise learning requirements.
+            </p>
+          </div>
+          <div class="faq-grid">
+            <details class="faq-item">
+              <summary>What is a multi-tenant LMS?</summary>
+              <div class="faq-answer">
+                <p>A multi-tenant LMS allows multiple organizations, departments, or partner entities to operate within one platform while maintaining separate data, permissions, and configurations.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Can K-Nest LMS support large enterprises?</summary>
+              <div class="faq-answer">
+                <p>Yes. K-Nest LMS is built with a multi-tenant architecture designed to support thousands of users across distributed teams, departments, locations, and partner networks.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Is K-Nest LMS customizable?</summary>
+              <div class="faq-answer">
+                <p>Yes. The platform can be configured around specific business workflows, organizational structures, training journeys, assessments, and deployment needs.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Does K-Nest support mobile learning?</summary>
+              <div class="faq-answer">
+                <p>Yes. Learners can access training across web and mobile devices, making it well suited for distributed teams and on-the-go workforces.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>What makes K-Nest different from traditional LMS platforms?</summary>
+              <div class="faq-answer">
+                <p>K-Nest stands out with its customizable, scalable, and integration-ready architecture, plus white-labeling, multi-tenant capability, advanced analytics, and stronger fit for enterprise operating models.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Can K-Nest integrate with enterprise systems?</summary>
+              <div class="faq-answer">
+                <p>Yes. K-Nest LMS can integrate with HRMS, ERP, CRM, Odoo, and other enterprise platforms to connect learning with day-to-day business systems.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>How does K-Nest help track learning performance?</summary>
+              <div class="faq-answer">
+                <p>Built-in dashboards and reports help teams monitor learner progress, engagement, completions, and overall training effectiveness in real time.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>How can I get started with K-Nest LMS?</summary>
+              <div class="faq-answer">
+                <p>You can request a demo to explore platform features, review use cases, and evaluate how K-Nest LMS fits your organization’s training and compliance goals.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="brands">
+        <div class="container">
+          <div class="section-head" style="margin-bottom: 22px">
+            <span class="eyebrow">Trusted by India’s Leading Enterprises</span>
+            <h2>Clients working with us</h2>
+            <p>Joyalukkas Exchange, CKC Jewellers, Abiogenesis Clinpharm, CecureUs, Transystem Logistics, Hyundai, Brigade, Puravankara, Tata Power Renewable Energy, and Kia India.</p>
+          </div>
+          <div class="brand-marquee" aria-label="Trusted companies slider">
+            <div class="brand-track">
+              <span class="brand-chip">Joyalukkas Exchange</span>
+              <span class="brand-chip">CKC Jewellers</span>
+              <span class="brand-chip">Abiogenesis Clinpharm Private Limited</span>
+              <span class="brand-chip">CecureUs</span>
+              <span class="brand-chip">Transystem Logistics Intl. Pvt. Ltd.</span>
+              <span class="brand-chip">Hyundai</span>
+              <span class="brand-chip">Brigade Enterprise Limited</span>
+              <span class="brand-chip">Puravankara Limited</span>
+              <span class="brand-chip">Tata Power Renewable Energy</span>
+              <span class="brand-chip">Kia India Pvt Ltd.</span>
+              <span class="brand-chip">Joyalukkas Exchange</span>
+              <span class="brand-chip">CKC Jewellers</span>
+              <span class="brand-chip">Abiogenesis Clinpharm Private Limited</span>
+              <span class="brand-chip">CecureUs</span>
+              <span class="brand-chip">Transystem Logistics Intl. Pvt. Ltd.</span>
+              <span class="brand-chip">Hyundai</span>
+              <span class="brand-chip">Brigade Enterprise Limited</span>
+              <span class="brand-chip">Puravankara Limited</span>
+              <span class="brand-chip">Tata Power Renewable Energy</span>
+              <span class="brand-chip">Kia India Pvt Ltd.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="cta">
+        <div class="container">
+          <div class="cta-band">
+            <span class="eyebrow">Ready to Launch</span>
+            <h2>Deploy a scalable enterprise LMS tailored to your workforce, compliance, and business needs.</h2>
+            <p>
+              Ready to launch a scalable enterprise LMS? Deploy a customizable learning platform tailored to your
+              workforce, compliance, and business needs with enterprise integrations, mobile learning, and ready-to-use content.
+            </p>
+            <div class="cta-actions">
+              <a class="button button-primary" href="mailto:hello@4edge.in">Request a Demo</a>
+              <a class="button button-secondary" href="#brands">Talk to an Expert</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-shell">
+        <div>4Edge | K-Nest LMS</div>
+        <div>AI-powered enterprise learning management system for workforce training, compliance, and partner enablement.</div>
+      </div>
+    </footer>
+  </body>
+</html>

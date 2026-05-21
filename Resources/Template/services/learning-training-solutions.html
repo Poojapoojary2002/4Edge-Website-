@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>4Edge | Workforce Learning Platforms</title>
+    <meta
+      name="description"
+      content="4Edge builds workforce learning platforms for enterprise training, role-based skill development, scalable employee learning, and connected knowledge delivery across teams."
+    />
+    <style>
+      :root {
+        --bg: #eef6ff;
+        --surface: #ffffff;
+        --surface-soft: #e7f4ff;
+        --text: #122235;
+        --muted: #5f7188;
+        --line: rgba(18, 34, 53, 0.08);
+        --primary: #1d9be8;
+        --primary-dark: #0d72c5;
+        --accent: #3bb54a;
+        --purple: #8b5cf6;
+        --shadow-lg: 0 28px 70px rgba(13, 28, 48, 0.12);
+        --shadow-md: 0 16px 36px rgba(13, 28, 48, 0.08);
+        --radius-xl: 32px;
+        --radius-lg: 24px;
+        --radius-md: 16px;
+        --container: 1180px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Manrope", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(29, 155, 232, 0.15), transparent 24%),
+          radial-gradient(circle at top right, rgba(59, 181, 74, 0.1), transparent 18%),
+          linear-gradient(180deg, #fbfdff 0%, var(--bg) 100%);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(var(--container), calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .section {
+        padding: 86px 0;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, rgba(29, 155, 232, 0.1), rgba(139, 92, 246, 0.08));
+        color: var(--primary);
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--purple));
+      }
+
+      .section-head {
+        max-width: 760px;
+        margin-bottom: 36px;
+      }
+
+      .section-head h2 {
+        margin: 16px 0 12px;
+        font-size: clamp(2rem, 3.8vw, 3.2rem);
+        line-height: 1.08;
+        letter-spacing: -0.05em;
+      }
+
+      .section-head p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.78;
+        font-size: 1rem;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        backdrop-filter: blur(14px);
+        background: rgba(249, 252, 255, 0.85);
+        border-bottom: 1px solid rgba(18, 34, 53, 0.05);
+      }
+
+      .nav-shell {
+        min-height: 82px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        font-size: 1.08rem;
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+        box-shadow: 0 14px 30px rgba(29, 155, 232, 0.22);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .nav a {
+        padding: 10px 12px;
+        border-radius: 12px;
+        color: var(--muted);
+        font-size: 0.93rem;
+        font-weight: 700;
+      }
+
+      .nav a:hover,
+      .nav a.active {
+        color: var(--text);
+        background: rgba(29, 155, 232, 0.08);
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 0 20px;
+        border-radius: 14px;
+        border: 1px solid transparent;
+        font-size: 0.93rem;
+        font-weight: 800;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button-primary {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+        color: #fff;
+        box-shadow: 0 16px 30px rgba(29, 155, 232, 0.22);
+      }
+
+      .button-secondary {
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--text);
+        border-color: var(--line);
+      }
+
+      .hero {
+        padding: 34px 0 58px;
+      }
+
+      .hero-shell {
+        display: grid;
+        gap: 22px;
+      }
+
+      .hero-main {
+        padding: 34px 38px;
+        border-radius: var(--radius-xl);
+        background:
+          radial-gradient(circle at top right, rgba(59, 181, 74, 0.08), transparent 22%),
+          radial-gradient(circle at bottom left, rgba(139, 92, 246, 0.08), transparent 22%),
+          linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(231, 244, 255, 0.96) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .hero-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+
+      .hero-meta-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      .hero-meta-links a {
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(29, 155, 232, 0.12);
+      }
+
+      .hero-main h1 {
+        margin: 18px 0 14px;
+        font-size: clamp(2.7rem, 5vw, 4.8rem);
+        line-height: 0.97;
+        letter-spacing: -0.06em;
+        max-width: 760px;
+      }
+
+      .hero-main .lead {
+        margin: 0;
+        max-width: 720px;
+        color: var(--muted);
+        line-height: 1.86;
+      }
+
+      .hero-main .support {
+        margin-top: 14px;
+        color: #26415e;
+        font-size: 0.95rem;
+        font-weight: 700;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin: 28px 0 22px;
+      }
+
+      .hero-summary {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+        gap: 20px;
+        align-items: start;
+      }
+
+      .hero-note {
+        padding: 18px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.84);
+        border: 1px solid rgba(29, 155, 232, 0.12);
+      }
+
+      .hero-note strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 0.96rem;
+      }
+
+      .hero-band {
+        display: grid;
+        grid-template-columns: minmax(320px, 0.9fr) minmax(0, 1.1fr);
+        gap: 22px;
+        align-items: stretch;
+      }
+
+      .hero-visual {
+        min-height: 330px;
+        border-radius: 28px;
+        padding: 24px;
+        color: #fff;
+        box-shadow: var(--shadow-md);
+        background:
+          linear-gradient(135deg, rgba(12, 23, 37, 0.2), rgba(12, 23, 37, 0.1)),
+          url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80") center/cover;
+      }
+
+      .hero-visual h3 {
+        margin: 0 0 10px;
+        font-size: 1.18rem;
+      }
+
+      .hero-visual p {
+        margin: 0;
+        max-width: 280px;
+        line-height: 1.72;
+        color: rgba(255, 255, 255, 0.84);
+      }
+
+      .hero-capability-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .hero-capability {
+        padding: 22px;
+        border-radius: 26px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(249, 252, 255, 0.94) 100%);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-md);
+      }
+
+      .hero-capability:nth-child(1) {
+        background: linear-gradient(180deg, rgba(223, 241, 255, 0.9) 0%, rgba(255, 255, 255, 0.96) 100%);
+      }
+
+      .hero-capability:nth-child(2) {
+        background: linear-gradient(180deg, rgba(227, 247, 229, 0.86) 0%, rgba(255, 255, 255, 0.96) 100%);
+      }
+
+      .hero-capability:nth-child(3) {
+        background: linear-gradient(180deg, rgba(239, 233, 255, 0.9) 0%, rgba(255, 255, 255, 0.96) 100%);
+      }
+
+      .hero-capability:nth-child(4) {
+        background: linear-gradient(180deg, rgba(255, 243, 226, 0.86) 0%, rgba(255, 255, 255, 0.96) 100%);
+      }
+
+      .hero-capability strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 1rem;
+      }
+
+      .story-band {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 0.8fr);
+        gap: 26px;
+        align-items: center;
+        padding: 32px;
+        border-radius: var(--radius-xl);
+        background: linear-gradient(180deg, #0f1a2a 0%, #25325d 52%, #15253c 100%);
+        color: #fff;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .story-band h2 {
+        margin: 0 0 12px;
+        font-size: clamp(1.8rem, 3vw, 2.6rem);
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+      }
+
+      .story-band p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.8;
+      }
+
+      .story-cards {
+        display: grid;
+        gap: 12px;
+      }
+
+      .story-card {
+        padding: 18px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.86);
+      }
+
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        display: grid;
+        gap: 22px;
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .card {
+        padding: 26px;
+        border-radius: var(--radius-lg);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(249, 252, 255, 0.94) 100%);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-md);
+      }
+
+      .card h3 {
+        margin: 14px 0 10px;
+        font-size: 1.14rem;
+      }
+
+      .card p,
+      .card li {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.74;
+      }
+
+      .icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+      }
+
+      .grid-2 .card:nth-child(1) .icon,
+      .grid-4 .card:nth-child(1) .icon {
+        color: var(--primary-dark);
+        background: linear-gradient(135deg, rgba(29, 155, 232, 0.14), rgba(255, 255, 255, 0.9));
+      }
+
+      .grid-2 .card:nth-child(2) .icon,
+      .grid-4 .card:nth-child(2) .icon {
+        color: #23803d;
+        background: linear-gradient(135deg, rgba(59, 181, 74, 0.14), rgba(255, 255, 255, 0.9));
+      }
+
+      .grid-2 .card:nth-child(3) .icon,
+      .grid-4 .card:nth-child(3) .icon {
+        color: #7a4de8;
+        background: linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(255, 255, 255, 0.9));
+      }
+
+      .grid-2 .card:nth-child(4) .icon,
+      .grid-4 .card:nth-child(4) .icon {
+        color: #d97706;
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(255, 255, 255, 0.9));
+      }
+
+      .card-blue {
+        background: linear-gradient(180deg, rgba(223, 241, 255, 0.9) 0%, rgba(255, 255, 255, 0.96) 100%);
+      }
+
+      .card-green {
+        background: linear-gradient(180deg, rgba(227, 247, 229, 0.86) 0%, rgba(255, 255, 255, 0.96) 100%);
+      }
+
+      .card-purple {
+        background: linear-gradient(180deg, rgba(239, 233, 255, 0.9) 0%, rgba(255, 255, 255, 0.96) 100%);
+      }
+
+      .card-amber {
+        background: linear-gradient(180deg, rgba(255, 243, 226, 0.86) 0%, rgba(255, 255, 255, 0.96) 100%);
+      }
+
+      .list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .list li {
+        position: relative;
+        padding-left: 16px;
+      }
+
+      .list li + li {
+        margin-top: 10px;
+      }
+
+      .list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 10px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      .usecase-band {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+        gap: 26px;
+        align-items: center;
+      }
+
+      .usecase-panel {
+        min-height: 390px;
+        padding: 22px;
+        border-radius: 28px;
+        background: linear-gradient(180deg, #1699e0 0%, #8b5cf6 42%, #123654 100%);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .usecase-frame {
+        height: 100%;
+        padding: 16px;
+        border-radius: 20px;
+        background: #fff;
+      }
+
+      .frame-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+
+      .dots {
+        display: flex;
+        gap: 8px;
+      }
+
+      .dots span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #b7c8de;
+      }
+
+      .frame-grid {
+        display: grid;
+        grid-template-columns: 96px 1fr;
+        gap: 14px;
+        min-height: 290px;
+      }
+
+      .frame-side {
+        border-radius: 16px;
+        background: #112033;
+      }
+
+      .frame-main {
+        border-radius: 16px;
+        background: var(--surface-soft);
+        padding: 14px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .mini-boxes {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .box {
+        min-height: 64px;
+        border-radius: 14px;
+        background: #eaf1f8;
+      }
+
+      .pill-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .pill {
+        padding: 12px 16px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, rgba(29, 155, 232, 0.12), rgba(139, 92, 246, 0.12));
+        color: var(--primary);
+        font-size: 0.9rem;
+        font-weight: 800;
+      }
+
+      .pill:nth-child(2n) {
+        background: linear-gradient(135deg, rgba(59, 181, 74, 0.12), rgba(139, 92, 246, 0.12));
+      }
+
+      .resource-card {
+        min-height: 100%;
+      }
+
+      .resource-tag {
+        display: inline-flex;
+        margin-bottom: 10px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, rgba(29, 155, 232, 0.14), rgba(139, 92, 246, 0.12));
+        color: var(--primary);
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .resource-image {
+        margin-top: 18px;
+        min-height: 160px;
+        border-radius: 18px;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+      }
+
+      .resource-image::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 18px;
+        background: linear-gradient(135deg, rgba(12, 23, 37, 0.18), rgba(12, 23, 37, 0.04));
+      }
+
+      .resource-image.blogs {
+        background-image: url("https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80");
+      }
+
+      .resource-image.case-studies {
+        background-image: url("https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80");
+      }
+
+      .resource-image.faqs {
+        background-image: url("https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80");
+      }
+
+      .proof-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .proof-stat {
+        padding: 24px;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-md);
+      }
+
+      .proof-stat:nth-child(1) {
+        background: linear-gradient(180deg, rgba(223, 241, 255, 0.9) 0%, rgba(255, 255, 255, 0.96) 100%);
+      }
+
+      .proof-stat:nth-child(2) {
+        background: linear-gradient(180deg, rgba(227, 247, 229, 0.86) 0%, rgba(255, 255, 255, 0.96) 100%);
+      }
+
+      .proof-stat:nth-child(3) {
+        background: linear-gradient(180deg, rgba(239, 233, 255, 0.9) 0%, rgba(255, 255, 255, 0.96) 100%);
+      }
+
+      .proof-stat strong {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 2rem;
+        line-height: 1;
+      }
+
+      .faq-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .final-cta {
+        padding: 42px;
+        border-radius: var(--radius-xl);
+        background: linear-gradient(135deg, #1699e0 0%, #3bb54a 100%);
+        color: #fff;
+        text-align: center;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .final-cta h2 {
+        margin: 16px auto 14px;
+        max-width: 760px;
+        font-size: clamp(2rem, 4vw, 3.1rem);
+        line-height: 1.08;
+        letter-spacing: -0.05em;
+      }
+
+      .final-cta p {
+        max-width: 700px;
+        margin: 0 auto;
+        color: rgba(255, 255, 255, 0.86);
+        line-height: 1.76;
+      }
+
+      .final-cta .button-secondary {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+
+      footer {
+        padding: 28px 0 50px;
+      }
+
+      .footer-shell {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        align-items: center;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+      }
+
+      .footer-copy {
+        max-width: 660px;
+        color: var(--muted);
+        line-height: 1.72;
+      }
+
+      .footer-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      @media (max-width: 1120px) {
+        .hero-summary,
+        .hero-band,
+        .story-band,
+        .usecase-band,
+        .grid-4,
+        .grid-3,
+        .grid-2,
+        .proof-grid,
+        .faq-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 820px) {
+        .nav {
+          display: none;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .section {
+          padding: 68px 0;
+        }
+
+        .container {
+          width: min(100% - 24px, var(--container));
+        }
+
+        .nav-shell,
+        .hero-actions,
+        .footer-shell {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .button {
+          width: 100%;
+        }
+
+        .hero-main,
+        .card,
+        .story-band,
+        .hero-capability,
+        .final-cta {
+          padding: 24px;
+        }
+
+        .hero-meta,
+        .hero-capability-grid,
+        .frame-grid,
+        .mini-boxes {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav-shell">
+        <a href="#overview" class="brand">
+          <span class="brand-mark">4E</span>
+          <span>4Edge</span>
+        </a>
+
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="#overview" class="active">Overview</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#use-cases">Use Cases</a>
+          <a href="#platform">Platform</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <a href="#final-cta" class="button button-primary">Request Demo</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="overview">
+        <div class="container">
+          <div class="hero-shell">
+            <div class="hero-main">
+              <div class="hero-meta">
+                <span class="eyebrow">Solution 01</span>
+                <div class="hero-meta-links">
+                  <a href="/Users/nikhilbhatta/Documents/chatgpt/index.html#services">All Services</a>
+                  <a href="/Users/nikhilbhatta/Documents/chatgpt/index.html#resources">Blogs &amp; Case Studies</a>
+                  <a href="/Users/nikhilbhatta/Documents/chatgpt/index.html#company">Proof &amp; Trust</a>
+                </div>
+              </div>
+              <h1>Workforce Learning Platforms for Scalable Enterprise Training</h1>
+              <p class="lead">
+                Enable scalable learning across your workforce with structured, measurable platforms built for teams, roles, locations, and long-term growth.
+              </p>
+              <p class="support">
+                4Edge builds workforce learning platforms that help organizations deliver consistent employee training, continuous skill development, and knowledge delivery across the business.
+              </p>
+              <div class="hero-actions">
+                <a href="#final-cta" class="button button-primary">Talk to an Expert</a>
+                <a href="/Users/nikhilbhatta/Documents/chatgpt/index.html#services" class="button button-secondary">Back to Services</a>
+              </div>
+              <div class="hero-summary">
+                <div class="hero-note">
+                  <strong>What this service solves</strong>
+                  <span>Reduce inconsistent training, limited learning visibility, and systems that cannot scale with workforce growth.</span>
+                </div>
+                <div class="hero-note">
+                  <strong>Best fit</strong>
+                  <span>Growing organizations with distributed teams, ongoing training needs, and enterprise-wide learning operations.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-band">
+              <div class="hero-visual">
+                <h3>Enterprise workforce learning</h3>
+                <p>Deliver, manage, and track employee learning across teams, roles, departments, and locations.</p>
+              </div>
+              <div class="hero-capability-grid">
+                <div class="hero-capability">
+                  <strong>Consistent Training</strong>
+                  <span>Standardize learning delivery across departments, roles, and locations.</span>
+                </div>
+                <div class="hero-capability">
+                  <strong>Progress Visibility</strong>
+                  <span>Track training, completion, engagement, and learning progress across users.</span>
+                </div>
+                <div class="hero-capability">
+                  <strong>Scalable Systems</strong>
+                  <span>Support growing teams and learning requirements without constant system redesign.</span>
+                </div>
+                <div class="hero-capability">
+                  <strong>Connected Workflows</strong>
+                  <span>Integrate learning with enterprise systems and business operations.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="story-band">
+            <div>
+              <h2>Training a growing workforce is not just about content.</h2>
+              <p>It is about delivering learning consistently across teams, roles, and locations. When systems do not scale, organizations face gaps in skills, performance, and productivity.</p>
+            </div>
+            <div class="story-cards">
+              <div class="story-card">Inconsistent training across teams creates uneven workforce readiness.</div>
+              <div class="story-card">Limited visibility makes learning progress hard to measure.</div>
+              <div class="story-card">Legacy systems struggle to scale with workforce growth.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="capabilities">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Platform Capabilities</span>
+            <h2>Built for Enterprise Learning Needs</h2>
+            <p>A workforce learning platform is an enterprise training system that enables organizations to deliver, manage, and track employee learning across teams, roles, and locations.</p>
+          </div>
+          <div class="grid-2">
+            <article class="card card-blue">
+              <div class="icon">01</div>
+              <h3>Centralized Training Management</h3>
+              <ul class="list">
+                <li>Manage employee learning from one enterprise training platform</li>
+                <li>Deliver learning consistently across teams and locations</li>
+                <li>Support onboarding, compliance, skill development, and knowledge delivery</li>
+                <li>Turn training into a structured, continuous process</li>
+              </ul>
+            </article>
+            <article class="card card-green">
+              <div class="icon">02</div>
+              <h3>Role-Based Skill Development</h3>
+              <ul class="list">
+                <li>Customize training based on job roles and user groups</li>
+                <li>Ensure employees receive relevant and targeted learning</li>
+                <li>Support continuous skill development initiatives</li>
+                <li>Align learning with how the organization actually operates</li>
+              </ul>
+            </article>
+            <article class="card card-purple">
+              <div class="icon">03</div>
+              <h3>Scalable Architecture</h3>
+              <ul class="list">
+                <li>Support growing users, teams, and learning requirements</li>
+                <li>Scale enterprise training without rebuilding systems</li>
+                <li>Enable reuse of content, features, and platform capabilities</li>
+                <li>Adapt to evolving workforce learning needs</li>
+              </ul>
+            </article>
+            <article class="card card-amber">
+              <div class="icon">04</div>
+              <h3>Enterprise System Integration</h3>
+              <ul class="list">
+                <li>Integrate learning with business systems and workflows</li>
+                <li>Enable seamless data flow across operations</li>
+                <li>Connect learning with enterprise-wide processes</li>
+                <li>Improve efficiency, consistency, and training decisions</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="use-cases">
+        <div class="container">
+          <div class="usecase-band">
+            <div class="section-head">
+              <span class="eyebrow">Use Cases</span>
+              <h2>Common Use Cases</h2>
+              <p>Workforce learning platforms support repeatable training needs across employees, partners, distributors, compliance teams, and growing enterprise groups.</p>
+              <div class="pill-wrap">
+                <span class="pill">Employee Onboarding &amp; Training</span>
+                <span class="pill">Compliance Training Programs</span>
+                <span class="pill">Skill Development Initiatives</span>
+                <span class="pill">Partner &amp; Distributor Training</span>
+              </div>
+            </div>
+
+            <div class="usecase-panel">
+              <div class="usecase-frame">
+                <div class="frame-top">
+                  <div class="dots"><span></span><span></span><span></span></div>
+                  <strong>Workforce learning view</strong>
+                </div>
+                <div class="frame-grid">
+                  <div class="frame-side"></div>
+                  <div class="frame-main">
+                    <div class="mini-boxes">
+                      <div class="box"></div>
+                      <div class="box"></div>
+                      <div class="box"></div>
+                    </div>
+                    <div class="box"></div>
+                    <div class="box"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Training Challenges</span>
+            <h2>Solve Real Workforce Training Challenges</h2>
+            <p>4Edge designs workforce learning platforms to address the training problems that limit consistency, visibility, scalability, and connected operations.</p>
+          </div>
+          <div class="grid-4">
+            <article class="card card-blue">
+              <div class="icon">1</div>
+              <h3>Lack of Training Consistency</h3>
+              <p>Standardize learning across departments and locations so every employee receives consistent training quality.</p>
+            </article>
+            <article class="card card-green">
+              <div class="icon">2</div>
+              <h3>Low Visibility into Progress</h3>
+              <p>Track training, completion, and engagement across users to improve learning decisions.</p>
+            </article>
+            <article class="card card-purple">
+              <div class="icon">3</div>
+              <h3>Scalability Limitations</h3>
+              <p>Support growing teams, users, and requirements without rebuilding the learning system.</p>
+            </article>
+            <article class="card card-amber">
+              <div class="icon">4</div>
+              <h3>Disconnected Learning Systems</h3>
+              <p>Integrate learning with business workflows and platforms so training operates with the organization.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="platform">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Platform Engineering</span>
+            <h2>Powered by Platform Engineering</h2>
+            <p>At 4Edge, we do not build isolated LMS tools. We develop platform-based learning systems that are future-ready, reusable, and scalable.</p>
+          </div>
+          <div class="grid-3">
+            <article class="card resource-card card-blue">
+              <span class="resource-tag">Multi-Use</span>
+              <h3>Support Multiple Learning Use Cases</h3>
+              <p>Use one platform foundation for employee onboarding, compliance, skill development, partner training, and knowledge delivery.</p>
+              <div class="resource-image blogs"></div>
+            </article>
+            <article class="card resource-card card-green">
+              <span class="resource-tag">Reusable</span>
+              <h3>Reuse Content and Features</h3>
+              <p>Enable reuse of learning content, workflows, and platform capabilities instead of rebuilding for every training need.</p>
+              <div class="resource-image case-studies"></div>
+            </article>
+            <article class="card resource-card card-purple">
+              <span class="resource-tag">Adaptive</span>
+              <h3>Adapt to Evolving Business Needs</h3>
+              <p>Scale learning as teams, training requirements, workflows, and business systems change over time.</p>
+              <div class="resource-image faqs"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">K-Nest LMS</span>
+            <h2>Workforce Learning Platform for Enterprise Training</h2>
+          </div>
+          <div class="proof-grid">
+            <article class="proof-stat">
+              <strong>Enterprise Training</strong>
+              <p>K-Nest LMS supports structured enterprise training programs across teams, users, and business units.</p>
+            </article>
+            <article class="proof-stat">
+              <strong>Continuous Learning</strong>
+              <p>Built from real-world learning challenges, K-Nest supports continuous learning initiatives and workforce enablement.</p>
+            </article>
+            <article class="proof-stat">
+              <strong>Knowledge Delivery</strong>
+              <p>Help organizations implement scalable learning ecosystems for knowledge delivery across teams.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Business Impact</span>
+            <h2>Why 4Edge for Workforce Learning Platforms</h2>
+            <p>4Edge focuses on solving real workforce learning challenges, not just deploying software. The result is a flexible learning platform aligned with real business needs.</p>
+          </div>
+          <div class="grid-4">
+            <article class="card card-blue">
+              <div class="icon">1</div>
+              <h3>Improve Productivity</h3>
+              <p>Improve employee productivity and performance through structured learning and knowledge delivery.</p>
+            </article>
+            <article class="card card-green">
+              <div class="icon">2</div>
+              <h3>Reduce Inconsistency</h3>
+              <p>Reduce training inconsistencies across teams with centralized and role-based training delivery.</p>
+            </article>
+            <article class="card card-purple">
+              <div class="icon">3</div>
+              <h3>Accelerate Development</h3>
+              <p>Accelerate onboarding and skill development with scalable workforce learning platforms.</p>
+            </article>
+            <article class="card card-amber">
+              <div class="icon">4</div>
+              <h3>Enable Better Decisions</h3>
+              <p>Enable data-driven training decisions through visibility, tracking, and connected workflows.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">FAQ</span>
+            <h2>Workforce Learning Platforms FAQ</h2>
+          </div>
+          <div class="faq-grid">
+            <article class="card card-blue">
+              <h3>What is a workforce learning platform?</h3>
+              <p>A workforce learning platform is a centralized system used to manage employee training, skill development, and knowledge delivery. It helps organizations deliver consistent and scalable learning across teams, improving workforce performance and productivity.</p>
+            </article>
+            <article class="card card-green">
+              <h3>How is it different from a traditional LMS?</h3>
+              <p>Traditional LMS platforms focus on content delivery, while workforce learning platforms are designed for scalability, integration, and enterprise-wide learning. They support multiple use cases and align learning with business operations.</p>
+            </article>
+            <article class="card card-purple">
+              <h3>Who needs a workforce learning platform?</h3>
+              <p>Organizations with distributed teams, growing workforces, or ongoing training needs benefit from workforce learning platforms. They are especially useful where consistency, scalability, and efficiency are critical.</p>
+            </article>
+            <article class="card card-amber">
+              <h3>Can the platform scale with business growth?</h3>
+              <p>Yes, workforce learning platforms built by 4Edge are designed for scalability. They support increasing users, teams, and learning requirements without requiring system redesign.</p>
+            </article>
+            <article class="card card-blue">
+              <h3>Does it support role-based learning?</h3>
+              <p>Yes, role-based learning is a key feature. Training can be customized based on job roles, ensuring relevant and targeted learning for different users.</p>
+            </article>
+            <article class="card card-green">
+              <h3>Can it integrate with other systems?</h3>
+              <p>Yes, the platform can integrate with enterprise systems, ensuring seamless data flow and connected workflows across business operations.</p>
+            </article>
+            <article class="card card-purple">
+              <h3>How does it improve training consistency?</h3>
+              <p>It standardizes content delivery across teams and locations, ensuring all employees receive the same quality of training regardless of where they are.</p>
+            </article>
+            <article class="card card-amber">
+              <h3>What is K-Nest LMS?</h3>
+              <p>K-Nest LMS is 4Edge's learning platform designed for workforce enablement, enterprise training, and scalable knowledge delivery across organizations.</p>
+            </article>
+            <article class="card card-blue">
+              <h3>How quickly can it be implemented?</h3>
+              <p>Implementation timelines depend on requirements, but the platform-based approach enables faster deployment compared to traditional custom-built systems.</p>
+            </article>
+            <article class="card card-green">
+              <h3>Why choose 4Edge for workforce learning platforms?</h3>
+              <p>4Edge builds scalable, integrated learning platforms aligned with real business needs. The focus is on usability, flexibility, and long-term scalability to support evolving workforce training requirements.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="final-cta">
+        <div class="container">
+          <div class="final-cta">
+            <span class="eyebrow">Next Step</span>
+            <h2>Enable Scalable Learning Across Your Workforce</h2>
+            <p>See how 4Edge can help you build scalable workforce learning platforms with role-based training delivery, enterprise integration, and flexible long-term architecture.</p>
+            <div class="hero-actions" style="justify-content:center; margin-bottom:18px;">
+              <a href="#" class="button button-primary">Request a Demo</a>
+              <a href="/Users/nikhilbhatta/Documents/chatgpt/index.html#services" class="button button-secondary">Explore More Services</a>
+            </div>
+            <p>Built for usability, flexibility, and long-term scalability to support evolving workforce training requirements.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-shell">
+        <div class="footer-copy">
+          4Edge builds scalable workforce learning platforms for enterprise training, role-based skill development, and connected knowledge delivery.
+        </div>
+        <div class="footer-nav">
+          <a href="#overview">Overview</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#use-cases">Use Cases</a>
+          <a href="#platform">Platform</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
